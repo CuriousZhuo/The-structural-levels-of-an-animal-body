@@ -2,7 +2,7 @@ import type { ChapterStepProps } from "../../registry/types";
 import "./FourTissues.css";
 
 /* ── Epithelial cells data ── */
-const EPI_DATA = Array.from({ length: 24 }, (_, i) => ({
+const EPI_DATA = Array.from({ length: 24 }, () => ({
   dx: (Math.random() - 0.5) * 70,
   dr: (Math.random() - 0.5) * 35,
   delay: Math.random() * 0.5,
