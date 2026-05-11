@@ -1,0 +1,302 @@
+/* ─── Chapter 2: four-tissues ─── */
+/* CSS prefix: .ft- */
+
+/* ─── Shared keyframes ─── */
+@keyframes ft-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ft-scale-in {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes ft-align-row {
+  from { transform: translate(var(--dx, 0px)) rotate(var(--dr, 0deg)); opacity: 0.2; }
+  to   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+@keyframes ft-axon-grow {
+  from { stroke-dashoffset: 60; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes ft-synapse-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.95; }
+}
+@keyframes ft-drift-in {
+  from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); }
+  to   { opacity: 0.95; transform: translate(0, 0); }
+}
+@keyframes ft-fiber-bundle {
+  from { opacity: 0; transform: scaleY(0.15); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+
+/* ═══════════════════════════════════════════
+   Layout — all steps
+   ═══════════════════════════════════════════ */
+.ft-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 100%;
+  padding: 0 100px;
+}
+
+.ft-title {
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  animation: ft-fade-up var(--dur-base) ease-out both;
+}
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 28px;
+  width: 100%;
+  max-width: 1500px;
+  height: 580px;
+}
+
+/* ═══════════════════════════════════════════
+   Tissue card
+   ═══════════════════════════════════════════ */
+.ft-card {
+  position: relative;
+  border: 2px dashed var(--rule);
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px;
+  overflow: hidden;
+  transition: border-color 0.5s ease, background 0.5s ease, opacity 0.5s ease;
+  opacity: 0.35;
+}
+
+/* Active card */
+.ft-card.active {
+  opacity: 1;
+  border-color: var(--accent);
+  background: var(--surface-2);
+  box-shadow: 0 0 60px var(--accent-glow);
+}
+
+.ft-card-label {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+  transition: color 0.5s ease;
+}
+.ft-card.active .ft-card-label {
+  color: var(--accent);
+}
+
+.ft-card-sub {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-faint);
+  text-align: center;
+  line-height: 1.5;
+  transition: color 0.5s ease;
+}
+.ft-card.active .ft-card-sub {
+  color: var(--text-2);
+}
+
+.ft-card-number {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: var(--font-mono);
+  font-size: 48px;
+  color: var(--text-faint);
+  opacity: 0.25;
+  transition: opacity 0.5s ease;
+}
+.ft-card.active .ft-card-number {
+  opacity: 0.6;
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════
+   Epithelial visualization
+   ═══════════════════════════════════════════ */
+.ft-epi-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: 240px;
+  justify-content: center;
+}
+.ft-epi-cell {
+  width: 34px; height: 24px;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  opacity: 0.4;
+  transition: opacity 0.5s ease;
+}
+.ft-card.active .ft-epi-cell {
+  opacity: 1;
+  animation: ft-align-row var(--dur-cinematic) ease-out both;
+}
+
+/* ═══════════════════════════════════════════
+   Muscle visualization — curved fibers
+   ═══════════════════════════════════════════ */
+.ft-muscle-svg {
+  width: 240px;
+  height: 110px;
+  opacity: 0.4;
+  transition: opacity 0.5s ease;
+}
+.ft-card.active .ft-muscle-svg {
+  opacity: 1;
+}
+.ft-muscle-fiber {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-dasharray: 3 2;
+  opacity: 0;
+}
+.ft-card.active .ft-muscle-fiber {
+  animation: ft-fade-up var(--dur-slow) ease-out both;
+}
+
+/* ═══════════════════════════════════════════
+   Nervous visualization — hex neurons
+   ═══════════════════════════════════════════ */
+.ft-neuron-svg {
+  width: 240px;
+  height: 120px;
+  opacity: 0.4;
+  transition: opacity 0.5s ease;
+}
+.ft-card.active .ft-neuron-svg {
+  opacity: 1;
+}
+.ft-neuron-hex {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 3 2;
+}
+.ft-card.active .ft-neuron-hex {
+  animation: ft-scale-in var(--dur-slow) ease-out both;
+}
+.ft-neuron-nucleus {
+  fill: var(--accent);
+  opacity: 0.5;
+}
+.ft-card.active .ft-neuron-nucleus {
+  animation: ft-scale-in var(--dur-slow) ease-out both;
+}
+.ft-neuron-dendrite {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  opacity: 0.5;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+}
+.ft-card.active .ft-neuron-dendrite {
+  animation: ft-axon-grow var(--dur-cinematic) ease-out forwards;
+}
+.ft-neuron-axon-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.6;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+}
+.ft-card.active .ft-neuron-axon-line {
+  animation: ft-axon-grow var(--dur-cinematic) ease-out forwards;
+}
+.ft-neuron-synapse {
+  fill: var(--accent);
+}
+.ft-card.active .ft-neuron-synapse {
+  animation: ft-synapse-pulse 1.4s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════
+   Connective — 4 sub-frames
+   ═══════════════════════════════════════════ */
+.ft-conn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  height: 130px;
+  opacity: 0.4;
+  transition: opacity 0.5s ease;
+}
+.ft-card.active .ft-conn-grid {
+  opacity: 1;
+}
+.ft-conn-sub {
+  position: relative;
+  border: 1.5px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+}
+.ft-conn-sub-label {
+  position: absolute;
+  bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-faint);
+}
+
+.ft-conn-bone {
+  width: 26px; height: 40px;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  border-radius: 5px 5px 2px 2px;
+  opacity: 0;
+}
+.ft-card.active .ft-conn-bone {
+  animation: ft-drift-in var(--dur-slow) ease-out both;
+}
+.ft-conn-blood {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+.ft-card.active .ft-conn-blood {
+  animation: ft-drift-in var(--dur-slow) ease-out both;
+}
+.ft-conn-fat {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  opacity: 0;
+}
+.ft-card.active .ft-conn-fat {
+  animation: ft-drift-in var(--dur-slow) ease-out both;
+}
+.ft-conn-tendon {
+  width: 52px; height: 6px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  opacity: 0;
+}
+.ft-card.active .ft-conn-tendon {
+  animation: ft-drift-in var(--dur-slow) ease-out both;
+}

@@ -1,0 +1,569 @@
+/* ─── Chapter 1: cold-open ─── */
+/* CSS prefix: .co- (cold-open) */
+
+/* ─── Shared keyframes ─── */
+@keyframes co-fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes co-scale-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes co-pulse-mark {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.1); }
+}
+@keyframes co-draft-extend {
+  from { width: 0; }
+  to   { width: 240px; }
+}
+@keyframes co-draft-extend-long {
+  from { width: 0; }
+  to   { width: 480px; }
+}
+@keyframes co-cell-enter {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes co-dissolve-out {
+  0%   { opacity: 1; filter: blur(0px); }
+  100% { opacity: 0; filter: blur(12px); transform: scale(0.6); }
+}
+@keyframes co-cell-fly-in {
+  from { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(0.4); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes co-align-row {
+  from { transform: translate(var(--dx, 0px)) rotate(var(--dr, 0deg)); opacity: 0.3; }
+  to   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+@keyframes co-fiber-bundle {
+  from { opacity: 0; transform: scaleY(0.15); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+@keyframes co-synapse-pulse {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.95; }
+}
+@keyframes co-drift-in {
+  from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)); }
+  to   { opacity: 0.95; transform: translate(0, 0); }
+}
+@keyframes co-axon-grow {
+  from { stroke-dashoffset: 120; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes co-label-pop {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ═══════════════════════════════════════════
+   STEP 0 — Hook + "能直接形成动物吗？"
+   ═══════════════════════════════════════════ */
+.co-scene-0 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  height: 100%;
+}
+.co-hero-question {
+  font-family: var(--font-display-cn);
+  font-size: 90px;
+  color: var(--text);
+  line-height: 1.25;
+  text-align: center;
+  letter-spacing: 0.04em;
+  max-width: 1500px;
+  animation: co-fade-up var(--dur-slow) ease-out both;
+}
+.co-hero-question .co-accent { color: var(--accent); }
+.co-hero-question .co-mark {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 110px;
+  animation: co-pulse-mark 1.6s ease-in-out infinite;
+  animation-delay: 0.6s;
+  font-family: var(--font-display-en);
+}
+.co-hero-sub {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+  animation: co-fade-up var(--dur-slow) ease-out both;
+  animation-delay: 0.4s;
+}
+.co-hero-sub .co-q { color: var(--accent); font-size: 48px; }
+.co-draft-line {
+  width: 240px; height: 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  opacity: 0.6;
+  animation: co-draft-extend var(--dur-slow) ease-out both;
+}
+.co-draft-line:last-child { animation-delay: 0.3s; }
+
+/* ═══════════════════════════════════════════
+   STEP 1 — Answer
+   ═══════════════════════════════════════════ */
+.co-scene-1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  height: 100%;
+}
+.co-answer-label {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--text-mute);
+  letter-spacing: 0.15em;
+  animation: co-fade-up var(--dur-base) ease-out both;
+}
+.co-answer-big {
+  font-family: var(--font-display-cn);
+  font-size: 130px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 80px var(--accent-glow);
+  animation: co-scale-in var(--dur-slow) ease-out both;
+  animation-delay: 0.2s;
+}
+.co-answer-underline {
+  width: 480px; height: 0;
+  border-top: var(--rule-w) var(--rule-style) var(--accent);
+  animation: co-draft-extend-long var(--dur-slow) ease-out both;
+  animation-delay: 0.5s;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 2 — Cell division 1→2→4
+   ═══════════════════════════════════════════ */
+.co-scene-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+  height: 100%;
+}
+.co-division-row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.co-cell-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  animation: co-scale-in var(--dur-slow) ease-out both;
+}
+.co-cell {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  position: relative;
+}
+.co-cell.co-nucleus::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+.co-arrow {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  color: var(--accent);
+  opacity: 0.6;
+  animation: co-fade-up var(--dur-base) ease-out both;
+}
+.co-step-label {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--text-mute);
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════
+   Body model (shared by step 3 & 4)
+   ═══════════════════════════════════════════ */
+.co-body-container {
+  position: relative;
+  width: 360px;
+  height: 640px;
+}
+
+/* Body part — shared */
+.co-body-part {
+  position: absolute;
+  overflow: hidden;
+  border: 2px dashed var(--rule);
+  background: transparent;
+}
+
+/* Head */
+.co-body-head {
+  border-radius: 50%;
+}
+
+/* Torso */
+.co-body-torso {
+  border-radius: 30px;
+}
+
+/* Limbs */
+.co-body-limb {
+  border-radius: 14px;
+}
+
+/* Cell dots inside body parts */
+.co-body-dot {
+  position: absolute;
+  border-radius: 50%;
+  animation: co-cell-enter var(--dur-slow) ease-out both;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 3 — Identical cells → body → dissolve
+   ═══════════════════════════════════════════ */
+.co-scene-3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  height: 100%;
+}
+.co-scene-3-label {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-2);
+  letter-spacing: 0.06em;
+  animation: co-fade-up var(--dur-base) ease-out both;
+}
+.co-dissolving .co-body-part {
+  animation: co-dissolve-out 0.8s ease-in both;
+}
+.co-dissolving .co-body-dot {
+  animation: co-dissolve-out 0.7s ease-in both;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 4 — Differentiated cells → body
+   ═══════════════════════════════════════════ */
+.co-scene-4 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  height: 100%;
+}
+.co-scene-4-label {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  animation: co-fade-up var(--dur-base) ease-out both;
+}
+
+/* Specialized cells in step 4 */
+.co-spec-cell {
+  position: absolute;
+  animation: co-cell-fly-in var(--dur-slow) ease-out both;
+}
+/* Head — neuron cluster */
+.co-neuron-cluster {
+  border-radius: 50%;
+  border: 1.5px dashed var(--accent);
+  background: var(--accent-soft);
+}
+/* Torso — connective shapes */
+.co-conn-shape {
+  border: 1.5px dashed var(--accent);
+  background: var(--accent-soft);
+}
+/* Limb outer ring — epithelial columnar */
+.co-epi-column {
+  border: 1.5px dashed var(--accent);
+  background: var(--accent-soft);
+}
+/* Limb inner — muscle fiber */
+.co-muscle-strand {
+  border-radius: 2px;
+  border: 1px dashed var(--accent);
+  background: var(--accent);
+  opacity: 0.45;
+}
+
+.co-diff-concept {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  animation: co-scale-in var(--dur-slow) ease-out both;
+  animation-delay: 1.6s;
+}
+.co-diff-badge {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  color: var(--accent);
+  border: 2px dashed var(--accent);
+  padding: 14px 40px;
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 5 — Definition: three dimensions
+   ═══════════════════════════════════════════ */
+.co-scene-5 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  height: 100%;
+}
+.co-def-header {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  animation: co-fade-up var(--dur-base) ease-out both;
+}
+.co-dims {
+  display: flex;
+  gap: 64px;
+  align-items: flex-start;
+}
+.co-dim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 280px;
+  animation: co-scale-in var(--dur-slow) ease-out both;
+}
+.co-dim:nth-child(1) { animation-delay: 0s; }
+.co-dim:nth-child(3) { animation-delay: 0.25s; }
+.co-dim:nth-child(5) { animation-delay: 0.5s; }
+.co-dim-icon {
+  width: 110px; height: 110px;
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.co-dim-icon.co-morph  { border-radius: 50%; }
+.co-dim-icon.co-struct { border-radius: 4px; }
+.co-dim-icon.co-func   { clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); }
+.co-dim-label {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  color: var(--text);
+  letter-spacing: 0.1em;
+}
+.co-dim-desc {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-mute);
+  text-align: center;
+  line-height: 1.5;
+}
+.co-def-divider {
+  width: 2px;
+  height: 160px;
+  background: var(--rule);
+}
+
+/* ═══════════════════════════════════════════
+   STEP 6 — Four tissue types
+   ═══════════════════════════════════════════ */
+.co-scene-6 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  height: 100%;
+  padding: 0 80px;
+}
+.co-tissues-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 28px;
+  width: 100%;
+  max-width: 1520px;
+  height: 640px;
+}
+.co-tissue-card {
+  position: relative;
+  border: 2px dashed var(--rule);
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  overflow: hidden;
+  animation: co-scale-in var(--dur-slow) ease-out both;
+}
+.co-tissue-card:nth-child(1) { animation-delay: 0s; }
+.co-tissue-card:nth-child(2) { animation-delay: 0.2s; }
+.co-tissue-card:nth-child(3) { animation-delay: 0.4s; }
+.co-tissue-card:nth-child(4) { animation-delay: 0.6s; }
+.co-tissue-card-label {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+.co-tissue-card-sub {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--text-faint);
+}
+
+/* ── Epithelial — rectangles scatter→align ── */
+.co-epi-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  width: 200px;
+  justify-content: center;
+}
+.co-epi-cell {
+  width: 32px; height: 22px;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  animation: co-align-row var(--dur-cinematic) ease-out both;
+}
+
+/* ── Muscle — curved fibers converging at endpoints ── */
+.co-muscle-stage {
+  position: relative;
+  width: 200px;
+  height: 100px;
+}
+.co-muscle-stage svg {
+  width: 100%;
+  height: 100%;
+}
+.co-muscle-fiber-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+  opacity: 0;
+  animation: co-fade-up var(--dur-slow) ease-out both;
+}
+
+/* ── Nervous — hexagon neurons with dendrites & axons ── */
+.co-neuron-svg {
+  width: 100%;
+  height: 100%;
+}
+.co-neuron-hex {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 3 2;
+  animation: co-scale-in var(--dur-slow) ease-out both;
+}
+.co-neuron-nucleus {
+  fill: var(--accent);
+  opacity: 0.55;
+  animation: co-label-pop var(--dur-slow) ease-out both;
+}
+.co-neuron-dendrite {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  opacity: 0.6;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: co-axon-grow var(--dur-cinematic) ease-out forwards;
+}
+.co-neuron-axon {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.7;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: co-axon-grow var(--dur-cinematic) ease-out forwards;
+}
+.co-neuron-synapse-dot {
+  fill: var(--accent);
+  animation: co-synapse-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Connective — 4 sub-frames ── */
+.co-conn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  height: 120px;
+}
+.co-conn-sub {
+  border: 1.5px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  animation: co-scale-in var(--dur-slow) ease-out both;
+}
+.co-conn-sub-label {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-faint);
+  position: absolute;
+  bottom: 6px;
+}
+/* bone block */
+.co-conn-bone-block {
+  width: 28px; height: 44px;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  border-radius: 6px 6px 3px 3px;
+  animation: co-drift-in var(--dur-slow) ease-out both;
+}
+/* blood disc */
+.co-conn-blood-disc {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.45;
+  animation: co-drift-in var(--dur-slow) ease-out both;
+}
+/* fat sphere */
+.co-conn-fat-sphere {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  animation: co-drift-in var(--dur-slow) ease-out both;
+}
+/* tendon cable */
+.co-conn-tendon-cable {
+  width: 56px; height: 6px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  border: 1.5px dashed var(--accent);
+  animation: co-drift-in var(--dur-slow) ease-out both;
+}

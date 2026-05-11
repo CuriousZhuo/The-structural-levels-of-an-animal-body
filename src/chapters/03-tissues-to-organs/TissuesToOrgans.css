@@ -1,0 +1,307 @@
+/* ─── Chapter 3: tissues-to-organs ─── */
+/* CSS prefix: .to- */
+
+@keyframes to-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes to-scale-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes to-layer-grow {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes to-peristalsis {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  30%      { transform: scaleX(0.85) scaleY(1.12); }
+  70%      { transform: scaleX(1.08) scaleY(0.94); }
+}
+@keyframes to-secrete-flow {
+  0%   { opacity: 0; transform: translateY(0); }
+  60%  { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(20px); }
+}
+@keyframes to-dot-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.35); }
+}
+
+/* ═══════════════════════════════════════════
+   STEP 0 — Random vs Ordered
+   ═══════════════════════════════════════════ */
+.to-scene-0 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  height: 100%;
+}
+.to-title {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  animation: to-fade-up var(--dur-base) ease-out both;
+}
+.to-compare {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+}
+.to-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.to-panel-label {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  color: var(--text-2);
+  letter-spacing: 0.05em;
+}
+.to-panel-bad .to-panel-label { color: var(--text-mute); }
+
+.to-random-pile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 220px;
+  justify-content: center;
+  animation: to-scale-in var(--dur-slow) ease-out both;
+}
+.to-pile-piece {
+  border: 2px dashed var(--rule);
+  background: var(--accent-soft);
+}
+.to-pile-piece.sq  { width: 36px; height: 36px; border-radius: 2px; }
+.to-pile-piece.ci  { width: 36px; height: 36px; border-radius: 50%; }
+.to-pile-piece.rec { width: 46px; height: 20px; border-radius: 2px; }
+.to-pile-piece.lo  { width: 20px; height: 40px; border-radius: 40% 40% 20% 20%; }
+
+.to-ordered-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 220px;
+  animation: to-scale-in var(--dur-slow) ease-out both;
+  animation-delay: 0.4s;
+}
+.to-layer-strip {
+  height: 36px;
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+.to-vs-arrow {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  color: var(--accent);
+  opacity: 0.6;
+  animation: to-fade-up var(--dur-slow) ease-out both;
+  animation-delay: 0.6s;
+}
+.to-x-badge {
+  position: absolute;
+  font-family: var(--font-display-en);
+  font-size: 64px;
+  color: var(--text-mute);
+  opacity: 0.35;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 1 — Stomach cross-section
+   ═══════════════════════════════════════════ */
+.to-scene-1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 100%;
+}
+.to-stomach-diagram {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.to-stomach-svg {
+  width: 360px;
+  height: 300px;
+}
+.to-stomach-ring {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.to-stomach-ring.active {
+  stroke: var(--accent);
+  animation: to-layer-grow var(--dur-slow) ease-out both;
+}
+
+.to-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.to-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+  animation: to-fade-up var(--dur-base) ease-out both;
+}
+.to-legend-dot {
+  width: 16px; height: 16px;
+  border-radius: 2px;
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  flex-shrink: 0;
+}
+.to-legend-tissue {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-faint);
+}
+
+/* ═══════════════════════════════════════════
+   STEP 2 — Stomach in action
+   ═══════════════════════════════════════════ */
+.to-scene-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  height: 100%;
+}
+.to-stomach-action {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+.to-stomach-animated {
+  width: 320px;
+  height: 280px;
+  position: relative;
+}
+.to-stomach-body {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+  animation: to-peristalsis 2.8s ease-in-out infinite;
+}
+.to-mucosa-inner {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.6;
+  stroke-dasharray: 3 2;
+}
+
+.to-action-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: to-fade-up var(--dur-slow) ease-out both;
+}
+.to-action-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text);
+}
+.to-action-icon {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: to-dot-pulse 2s ease-in-out infinite;
+}
+.to-action-icon:nth-child(1) { animation-delay: 0s; }
+.to-action-desc {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-mute);
+  margin-left: 28px;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 3 — Organ definition + body organs
+   ═══════════════════════════════════════════ */
+.to-scene-3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  height: 100%;
+}
+.to-def-card {
+  border: 2px dashed var(--accent);
+  background: var(--surface-2);
+  padding: 32px 80px;
+  text-align: center;
+  animation: to-scale-in var(--dur-slow) ease-out both;
+}
+.to-def-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+.to-def-desc {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-2);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+.to-body-organs {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.to-body-outline-svg {
+  width: 200px;
+  height: 500px;
+}
+.to-body-fill {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.to-organ-dot {
+  fill: var(--accent);
+  animation: to-dot-pulse 2s ease-in-out infinite;
+}
+.to-organ-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 500px;
+  animation: to-fade-up var(--dur-slow) ease-out both;
+}
+.to-organ-tag {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--accent);
+  border: 1.5px dashed var(--accent);
+  padding: 8px 22px;
+}

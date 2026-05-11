@@ -1,0 +1,290 @@
+/* ─── Chapter 4: organs-to-systems ─── */
+/* CSS prefix: .os- */
+
+@keyframes os-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes os-scale-in {
+  from { opacity: 0; transform: scale(0.82); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes os-node-light {
+  0%   { opacity: 0.3; filter: blur(4px); }
+  60%  { opacity: 1;   filter: blur(0px); }
+  100% { opacity: 0.8; filter: blur(0px); }
+}
+@keyframes os-flow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 0.95; }
+}
+@keyframes os-line-draw {
+  from { stroke-dashoffset: 300; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes os-pyramid-build {
+  from { opacity: 0; transform: translateY(30px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes os-tag-pop {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ═══════════════════════════════════════════
+   STEP 0 — Single → chain → "系统"
+   ═══════════════════════════════════════════ */
+.os-scene-0 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  height: 100%;
+}
+.os-title {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  animation: os-fade-up var(--dur-base) ease-out both;
+}
+.os-chain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.os-chain-node {
+  width: 90px; height: 56px;
+  border: 2px dashed var(--rule);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  color: var(--text-mute);
+  opacity: 0;
+  animation: os-node-light var(--dur-slow) ease-out both;
+}
+.os-chain-arrow {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--accent);
+  opacity: 0;
+  animation: os-fade-up var(--dur-base) ease-out both;
+}
+.os-big-arrow {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  color: var(--accent);
+  opacity: 0.5;
+  animation: os-scale-in var(--dur-slow) ease-out both;
+}
+.os-result-badge {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  color: var(--accent);
+  border: 2px dashed var(--accent);
+  padding: 20px 60px;
+  animation: os-scale-in var(--dur-slow) ease-out both;
+  animation-delay: 1s;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 1 — Digestive system pipeline
+   ═══════════════════════════════════════════ */
+.os-scene-1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 100%;
+}
+.os-pipeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.os-pipe-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.os-pipe-organ {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  color: var(--text-mute);
+  border: 2px dashed var(--rule);
+  background: var(--accent-soft);
+  padding: 12px 28px;
+  opacity: 0;
+  animation: os-node-light var(--dur-slow) ease-out both;
+}
+.os-pipe-arrow {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--accent);
+  opacity: 0;
+  animation: os-fade-up var(--dur-base) ease-out both;
+}
+.os-pipe-flow {
+  width: 90%;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.4;
+  border-radius: 2px;
+  animation: os-flow-pulse 2s ease-in-out infinite;
+}
+.os-pipe-result {
+  font-family: var(--font-body);
+  font-size: 30px;
+  color: var(--accent);
+  margin-top: 8px;
+  animation: os-fade-up var(--dur-slow) ease-out both;
+  animation-delay: 1.2s;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 2 — 8 systems grid
+   ═══════════════════════════════════════════ */
+.os-scene-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 100%;
+  padding: 0 120px;
+}
+.os-systems-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1400px;
+}
+.os-sys-card {
+  border: 2px dashed var(--rule);
+  background: var(--accent-soft);
+  padding: 28px 16px;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  color: var(--text-mute);
+  letter-spacing: 0.06em;
+  opacity: 0;
+  animation: os-tag-pop var(--dur-slow) ease-out both;
+}
+.os-footer-text {
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--text-2);
+  animation: os-fade-up var(--dur-slow) ease-out both;
+  animation-delay: 1.2s;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 3 — Hierarchy pyramid
+   ═══════════════════════════════════════════ */
+.os-scene-3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 100%;
+}
+.os-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.os-pyramid-level {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: os-pyramid-build var(--dur-slow) ease-out both;
+}
+.os-pyramid-bar {
+  height: 56px;
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  color: var(--text);
+  letter-spacing: 0.06em;
+}
+.os-pyramid-label {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: var(--text-mute);
+  min-width: 50px;
+  text-align: center;
+}
+.os-pyramid-arrow {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--accent);
+  opacity: 0;
+  animation: os-fade-up var(--dur-base) ease-out both;
+}
+
+/* ═══════════════════════════════════════════
+   STEP 4 — Final punch
+   ═══════════════════════════════════════════ */
+.os-scene-4 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  height: 100%;
+}
+.os-final-hierarchy {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.os-final-level {
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  color: var(--text);
+  border: 2px dashed var(--rule);
+  background: var(--accent-soft);
+  padding: 18px 36px;
+  animation: os-scale-in var(--dur-slow) ease-out both;
+}
+.os-final-level.accent {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-size: 52px;
+  padding: 24px 44px;
+}
+.os-final-arrow {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  color: var(--accent);
+  animation: os-fade-up var(--dur-base) ease-out both;
+}
+.os-punch {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  animation: os-scale-in var(--dur-cinematic) ease-out both;
+  animation-delay: 1s;
+}
